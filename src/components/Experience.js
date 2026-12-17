@@ -1,104 +1,194 @@
+
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import ListIcon from "./ListIcon";
 
-const Details = ({ position, company, companyLink, time, address, work }) => {
+const Details = ({
+  position,
+  company,
+  companyLink,
+  time,
+  address,
+  work,
+}) => {
   const ref = useRef(null);
 
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-center justify-between md:w-[80%]"
+      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between md:w-[80%]"
     >
       <ListIcon />
+
       <motion.div
-        initial={{ y: 50 }}
-        whileInView={{ y: 0 }}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, type: "spring" }}
+        viewport={{ once: true }}
+        className="w-full"
       >
-        <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
+        <h3 className="font-bold text-2xl sm:text-xl xs:text-lg">
           {position}&nbsp;
           <a
             href={companyLink}
             target="_blank"
-            className="text-primary dark:text-primaryDark capitalize"
+            rel="noopener noreferrer"
+            className="text-primary dark:text-primaryDark"
           >
             @{company}
           </a>
         </h3>
-        <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
+
+        <span className="font-medium text-dark/75 dark:text-light/75 xs:text-sm">
           {time} | {address}
         </span>
-        <p className="font-medium w-full md:text-sm text-justify">{work}</p>
+
+        <ul className="list-disc pl-5 mt-4 space-y-3 font-medium w-full md:text-sm leading-relaxed text-left">
+          {work.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
       </motion.div>
     </li>
   );
 };
 
+const experiences = [
+  {
+    position: "Software Development Engineer in Test",
+    company: "Barclays",
+    companyLink: "https://www.barclays.com/",
+    time: "July 2025 - Present",
+    address: "USA",
+    work: [
+      "Designed and developed a Python-based document validation application with backend APIs and server-side business logic, integrating OpenCV and GPT to compare credit card packaging text, images, barcodes, and layouts.",
+
+      "Reduced document comparison and reporting time from 2 hours to under 1 minute through image preprocessing, automated discrepancy detection, structured Excel reports, and annotated PDFs.",
+
+      "Integrated GPT using structured prompts and response validation, developing reusable internal engineering tools adopted by 5 engineers.",
+
+      "Engineered VBA-based automation workflows to validate 100,000+ credit card transactions against TSYS reward configurations and business rules, reducing multi-day validation cycles to under an hour and accelerating reward-option availability from 2 weeks to 1 week.",
+
+      "Developed reusable Python utilities to analyze TSYS configuration changes, compare historical and updated scripts, and identify regression risks before production releases.",
+
+      "Increased automated test coverage from 40% to 80% and reduced production defect leakage from 40% to 10% through end-to-end validation across web and mobile applications, REST APIs, backend services, and mainframe systems.",
+
+      "Investigated production data discrepancies using SQL and cross-system debugging, validating API integrations, financial calculations, and corrective changes.",
+
+      "Collaborated with engineering, product, and compliance teams on CI/CD, deployment validation, regulatory requirements, sensitive-data masking, and secure log handling.",
+    ],
+  },
+  {
+    position: "Software Engineer Intern",
+    company: "WalletGyde",
+    companyLink: "https://walletgyde.com/",
+    time: "June 2024 - December 2024",
+    address: "Denver, CO",
+    work: [
+      "Modernized a FinTech application from Bubble.io to Next.js, developing reusable frontend components and integrating REST APIs with DynamoDB-backed data workflows.",
+
+      "Developed a Personal Loan Calculator with real-time financial estimations and input validation, contributing to 300+ customer leads.",
+
+      "Evaluated AI and machine learning approaches for personalized financial product recommendations and customer matchmaking.",
+
+      "Deployed application updates using Netlify and validated frontend, API, and database integrations to support reliable application functionality.",
+    ],
+  },
+  {
+    position: "Graduate Assistant - Data & Web Systems",
+    company: "California State University, Long Beach",
+    companyLink: "https://www.csulb.edu/",
+    time: "March 2024 - May 2025",
+    address: "Long Beach, CA",
+    work: [
+      "Maintained and streamlined research data management workflows, achieving 99% data integrity across academic datasets.",
+
+      "Modernized a Drupal-based content management platform to streamline course and internship workflows, contributing to a 25% increase in student participation.",
+    ],
+  },
+  {
+    position: "Front-End Developer",
+    company: "Tata Consultancy Services",
+    companyLink: "https://www.tcs.com/",
+    time: "July 2021 - August 2023",
+    address: "India",
+    work: [
+      "Developed responsive React.js applications for Lloyds Bank's customer-facing and internal banking platforms, implementing reusable UI components, state management, and REST API integrations, contributing to a 30% increase in client satisfaction.",
+
+      "Designed and developed a React-based regulatory rate configuration application that transformed complex business requirements into structured forms and automatically generated JSON configuration files, reducing manual processing time by 60%.",
+
+      "Engineered a reusable React component library adopted across multiple banking product lines, standardizing UI development and improving team development velocity by 25%.",
+
+      "Owned Kotlin backend development for an internal project estimation platform, converting complex Excel-based effort and man-hour calculations into automated application workflows and reducing estimation time from days to hours.",
+
+      "Integrated secure RESTful services with backend systems and collaborated on encryption and PKI-based security requirements to maintain data integrity across banking workflows.",
+
+      "Improved frontend performance through lazy loading, code splitting, and bundle-size optimization, strengthening Core Web Vitals and reducing initial page-load times.",
+
+      "Optimized code review and release workflows using Gerrit and GitHub, reducing review cycle time by 40% and shortening project delivery timelines by 30%.",
+
+      "Developed unit and component tests using Jest and React Testing Library, contributing to a 40% reduction in production defects.",
+
+      "Implemented WCAG 2.1 AA accessibility standards through semantic HTML, keyboard navigation, screen-reader support, and responsive cross-browser validation.",
+
+      "Collaborated with backend engineers, quality engineers, and business stakeholders through Agile development, sprint planning, code reviews, and release activities.",
+    ],
+  },
+  {
+    position: "Industry 4.0 Intern",
+    company: "Gustovalley Technovations",
+    companyLink: "https://gustovalley.in/",
+    time: "August 2020 - September 2020",
+    address: "India",
+    work: [
+      "Developed web applications for IoT device management, focusing on device interaction, data handling, and system functionality.",
+
+      "Designed IoT applications using Blynk to support home automation and user-friendly device control.",
+    ],
+  },
+];
+
 const Experience = () => {
   const ref = useRef(null);
+
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center start"],
+    offset: ["start end", "end center"],
   });
+
   return (
-    <div className="my-64">
-      <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
+    <section
+      className="my-32 md:my-24 sm:my-16"
+      aria-labelledby="experience-heading"
+    >
+      <h2
+        id="experience-heading"
+        className="font-bold text-8xl mb-24 w-full text-center md:text-6xl xs:text-4xl md:mb-16"
+      >
         Experience
       </h2>
-      <div ref={ref} className="w-[75%] mx-auto relative lg:w-[90%] md:w-full">
+
+      <div
+        ref={ref}
+        className="w-[85%] mx-auto relative lg:w-[90%] md:w-full"
+      >
+        {/* Animated Timeline */}
         <motion.div
           style={{ scaleY: scrollYProgress }}
           className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light md:w-[2px] md:left-[30px] xs:left-[20px]"
         />
 
+        {/* Professional Experience */}
         <ul className="w-full flex flex-col items-start justify-between ml-4 xs:ml-2">
-          <Details
-            position="Quality Engineer"
-            company="Barclays"
-            companyLink="https://www.barclays.com/"
-            time="July 2025 - Present"
-            address="USA"
-            work="I architected a VBA-based automation platform interfacing directly with the TSYS mainframe for credit card change validation, reducing a 2-day manual testing cycle to 45 minutes and saving 200+ engineering hours per quarter. I also built a Python-based AI computer vision pipeline using image differencing, OCR, and ML-based pattern recognition to validate customer credit card documents, achieving 99.2% defect detection accuracy. Additionally, I developed an AI-driven rewards verification engine validating 50,000+ transactions per cycle, and led end-to-end testing strategy across 12+ production releases, integrating AI-powered anomaly detection and predictive test prioritization to cut regression cycle time by 35%."
-          />
-          <Details
-            position="Software Engineer Intern"
-            company="WalletGyde"
-            companyLink="https://walletgyde.com/"
-            time="June 2024 - January 2025"
-            address="Denver, CO"
-            work="I spearheaded the migration from Bubble.io to a scalable web application using Next.js and DynamoDB, improving user experience across devices. I also developed a Personal Loan Calculator to enhance engagement and researched AI-based matchmaking algorithms to create more personalized experiences. Additionally, I optimized the platform by implementing APIs that streamlined data retrieval and improved system performance."
-          />
-          <Details
-            position="Graduate Assistant"
-            company="CSULB"
-            companyLink="https://www.csulb.edu/"
-            time="March 2024 - May 2025"
-            address="Long Beach, CA"
-            work="I reorganized and streamlined dataset management processes to ensure data integrity, enhancing accuracy and supporting data-driven decision-making. Additionally, I revamped a Drupal-based CMS, automating outreach for course and internship updates, which led to a significant boost in student enrollments and placements."
-          />
-
-          <Details
-            position="Software Engineer"
-            company="Tata Consultancy Services"
-            companyLink="https://www.tcs.com/"
-            time="July 2021 - August 2023"
-            address="India"
-            work="I crafted responsive ReactJS web pages for banking platforms, improving user experience and navigation, which significantly boosted client satisfaction. I also automated regulatory processes, reducing manual workloads and helping the client meet compliance deadlines more efficiently. By enhancing version control and adopting reusable React components, I improved team efficiency and scalability. Additionally, I implemented Jest for testing, reducing bugs and increasing reliability, while collaborating with cross-functional teams in an agile environment to accelerate project delivery."
-          />
-
-          <Details
-            position="Industry 4.0 Intern"
-            company="Gustovalley Technovations"
-            companyLink="https://gustovalley.in/"
-            time="August 2020 - September 2020"
-            address="India"
-            work="I developed web applications for IoT device management, enhancing data handling and system performance. Additionally, I designed user-friendly IoT applications with Blynk, improving home automation experiences through customer-focused designs."
-          />
+          {experiences.map((experience) => (
+            <Details
+              key={`${experience.company}-${experience.time}`}
+              {...experience}
+            />
+          ))}
         </ul>
-           
       </div>
-    </div>
+    </section>
   );
 };
 
