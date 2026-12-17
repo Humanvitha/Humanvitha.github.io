@@ -46,7 +46,7 @@ const about = () => {
                   transition={{ duration: 0.8 }}
                 >
                   <p className="font-medium text-justify mb-4">
-                    Hi, I’m <strong>Humanvitha</strong>, a Quality Engineer
+                    Hi, I’m <strong>Humanvitha</strong>, a Software Engineer
                     with 3+ years of experience across FinTech and enterprise
                     banking, and a Master’s in Computer Science from{" "}
                     <strong>California State University, Long Beach</strong>.
@@ -69,7 +69,7 @@ const about = () => {
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
                   <p className="my-4 font-medium text-justify">
-                    I’m currently a <strong>Quality Engineer</strong> at{" "}
+                    I’m currently a <strong>Software Development Engineer in Test</strong> at{" "}
                     <strong>Barclays</strong>, where I build AI-powered
                     automation and testing platforms for enterprise credit
                     card systems — including a computer vision pipeline that
